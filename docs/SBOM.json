@@ -1,0 +1,44 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "name": "JanSeva-AI-v3.0.0",
+  "licenseDeclared": "MIT",
+  "components": {
+    "backend_python": [
+      "fastapi>=0.115.0",
+      "uvicorn>=0.32.0",
+      "sqlalchemy>=2.0.35",
+      "alembic>=1.14.0",
+      "pydantic>=2.9.0",
+      "httpx>=0.27.2",
+      "pypdf>=5.0.0",
+      "pytesseract>=0.3.13",
+      "cryptography>=43.0.0",
+      "reportlab>=4.2.5",
+      "pillow>=10.4.0",
+      "psycopg[binary]>=3.2.0",
+      "langgraph>=0.2.50",
+      "mcp>=1.2.0",
+      "openpyxl>=3.1.5",
+      "pyotp>=2.9.0",
+      "qrcode>=8.0"
+    ],
+    "frontend_npm": [
+      "next@^15.1.0",
+      "react@^19.0.0",
+      "react-dom@^19.0.0",
+      "lucide-react@^0.468.0",
+      "tailwindcss@^3.4.17",
+      "typescript@^5.7.2",
+      "vitest@^2.1.8",
+      "eslint@^9.39.5"
+    ],
+    "local_models_ollama": [
+      "qwen2.5:3b",
+      "qwen3:4b",
+      "nomic-embed-text:latest"
+    ],
+    "external_binaries": [
+      "Tesseract OCR 5.4.0 (optional local binary + tessdata eng/hin/mar)"
+    ]
+  }
+}

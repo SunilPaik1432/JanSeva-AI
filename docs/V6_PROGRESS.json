@@ -1,0 +1,152 @@
+{
+  "version": "6.0.0-rc2",
+  "status": "local-partial",
+  "updated_at": "2026-12-17",
+  "baseline_commit": "559cbcc",
+  "spend_inr": 0,
+  "public_deployment": false,
+  "counts": {
+    "PASS": 47,
+    "PARTIAL": 10,
+    "EXCLUDED": 1,
+    "BLOCKED": 2,
+    "OPEN": 1,
+    "MANUAL": 2
+  },
+  "measured": {
+    "backend": 53,
+    "production_focused": 1,
+    "deterministic": 500,
+    "live_sample": "qwen2.5:3b 12926 ms profile opt-in off",
+    "frontend_unit": 3,
+    "sw": 3,
+    "static_pages": 38,
+    "paths": 225,
+    "locales": 23,
+    "explicit_keys_each": 81,
+    "field_checked": 21,
+    "pending": 83,
+    "synthetic": 1,
+    "head": "f3b1c8d2e904",
+    "visual_before_chat_fix": {
+      "viewport": 16,
+      "route_theme": 69,
+      "issues": 0
+    },
+    "backend_scope": "51 integration passes, one corrected agent destination test and one separate running cancellation test. Two evaluation-bearing tests deselected.",
+    "mcp_operations": 51,
+    "production_npm_advisories": 0
+  },
+  "next": "Verify remaining official evidence, localization in context and hosted account/storage isolation before general release.",
+  "rc1_history": {
+    "version": "6.0.0-rc1",
+    "status": "release-candidate-local",
+    "baseline_commit": "559cbcc",
+    "updated_at": "2026-12-17",
+    "spend_inr": 0,
+    "public_deployment": false,
+    "batches": {
+      "batch_1_rc1_fixes": {
+        "status": "verified",
+        "items": [
+          "landing Dashboard switch top-left beside brand",
+          "authenticated Home switch top-left in sidebar and collapsed/mobile header",
+          "sidebar navigation preserved with groups/search/mobile menu",
+          "768px branding clipping fixed and verified",
+          "chat Model label visible outside details and race-safe e2e wait",
+          "verify_v5 expected formatted GST total and passing workflow",
+          "health endpoint canonical /api/health plus /health alias",
+          "Ollama-enabled backend running and verified with 3 local models",
+          "fresh production frontend build served"
+        ]
+      },
+      "batch_2_v6_dashboard_and_platform": {
+        "status": "verified",
+        "backend": [
+          "models: dashboard_profiles, dashboard_favorites, citizen_reminders, stored_objects",
+          "Alembic 006_v6_platform.py revision c7a6e5d4f3b2 (SQLite head)",
+          "routes /api/v6/dashboard, profiles, favorites, reminders, platform/status, storage/objects",
+          "v6_services validation/normalization/ownership-scoped aggregates",
+          "ai_providers abstraction: ollama/openai_compatible/deterministic",
+          "storage backend abstraction: local/database/s3 optional"
+        ],
+        "frontend": [
+          "dashboard workspace profiles create/switch",
+          "widget visibility customization persisted to active profile",
+          "favorites quick links add/remove",
+          "reminders add/complete/delete",
+          "contextual Copilot header link prefilling chat prompt",
+          "admin platform provider/storage status strip"
+        ],
+        "focused_tests_passed": {
+          "pytest_test_v6": "8 passed",
+          "verify_v6_browser": "passed"
+        }
+      },
+      "batch_3_deployment_config": {
+        "status": "configuration_added_not_deployed",
+        "items": [
+          "render.yaml free backend Docker blueprint",
+          "frontend/vercel.json Hobby/Next config",
+          ".env.example v6 provider/storage/production variables",
+          "frontend/.env.example",
+          "backend dynamic PORT and /health Docker check",
+          "frontend /health route",
+          "SESSION_COOKIE_SECURE/HSTS, Permissions-Policy and ENABLE_PUBLIC_DEMO gate",
+          "deployment/FREE_TIER_DEPLOYMENT.md"
+        ]
+      }
+    },
+    "measured": {
+      "backend_pytest": "42 passed, 34 warnings",
+      "new_v6_tests": 8,
+      "frontend_unit": "3 passed",
+      "frontend_typecheck": "passed",
+      "frontend_lint": "passed",
+      "frontend_build": "38/38 static pages",
+      "verify_janseva": "37/37 passed",
+      "verify_rc_switch": "passed (16 guest checks plus authenticated flows)",
+      "verify_v5": "passed",
+      "verify_v6": "passed",
+      "verify_sw": "3/3 passed",
+      "contrast_audit": "16 viewport states, 69 route/mode pairs, 0 issues",
+      "ruff_ci": "passed (E9,F63,F7,F82)",
+      "ruff_full": "1187 findings (open debt)",
+      "bandit": "0 findings, 0 errors, 3 skipped tests",
+      "openapi_paths": 205,
+      "alembic_head": "c7a6e5d4f3b2",
+      "local_health": "status ok, sqlite connected, ollama available, models nomic-embed-text:latest/qwen2.5:3b/qwen3:4b"
+    },
+    "historical_preserved": {
+      "master_requirements_rows": 52,
+      "v5_requirements_rows": 42,
+      "catalog_records": 105,
+      "source_review_rows": 105,
+      "source_seed_verified": 42,
+      "source_seed_unverified": 63,
+      "source_review_field_checked": 16,
+      "source_review_pending": 88,
+      "source_review_synthetic": 1,
+      "directory_capabilities": 25,
+      "mcp_tools": 51,
+      "eval_cases": 250,
+      "locales": 23
+    },
+    "blockers": [
+      "public deployment URL not created by instruction",
+      "free hosting has no local Ollama; deterministic fallback is default for cloud",
+      "external government integrations require credentials/approval",
+      "hosted AI key requires user-supplied credentials",
+      "physical microphone, Firefox and WebKit untested",
+      "official KALNYX rules/deadline/schema unconfirmed",
+      "postgresql parity for revision 006 not yet tested",
+      "S3 storage adapter optional and untested",
+      "full 500-case evaluation, full locale translation and native wrappers remain open"
+    ],
+    "next": [
+      "operator may follow deployment/FREE_TIER_DEPLOYMENT.md to provision Neon/Render/Vercel manually",
+      "verify /health on deployed backend and set NEXT_PUBLIC_API_URL before Vercel build",
+      "continue remaining PARTIAL/OPEN v6 rows before claiming full v6 completion"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+:root {
+  /* Core Brand Palette */
+  --brand-navy-950: #06111e;
+  --brand-navy-900: #0b1e36;
+  --brand-navy-800: #132d4f;
+  --brand-teal-700: #115e59;
+  --brand-teal-600: #0f766e;
+  --brand-teal-500: #0d9488;
+  --brand-accent: #0f766e;
+  --brand-saffron-600: #b45309;
+
+  /* Light Theme Surfaces & High-Contrast Typography (>= 4.5:1 AA) */
+  --bg-page: #f4f7fb;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #eef3f8;
+  --bg-sidebar: #ffffff;
+  --text-primary: #0b1e36;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  --border-subtle: #dbe4ef;
+  --border-strong: #b8c7da;
+  --focus-ring: #0f766e;
+  --radius-card: 0.875rem;
+  --shadow-card: 0 1px 3px rgba(11, 30, 54, 0.06), 0 1px 2px rgba(11, 30, 54, 0.04);
+  --shadow-elevated: 0 12px 28px -6px rgba(11, 30, 54, 0.12);
+}
+
+.dark {
+  --brand-accent: #2dd4bf;
+  --bg-page: #06101c;
+  --bg-surface: #0b192c;
+  --bg-surface-muted: #112540;
+  --bg-sidebar: #081424;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #1c3454;
+  --border-strong: #2d4c73;
+  --focus-ring: #2dd4bf;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-elevated: 0 14px 30px -6px rgba(0, 0, 0, 0.6);
+}

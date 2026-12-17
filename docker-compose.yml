@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: janseva-postgres
+    environment:
+      POSTGRES_DB: janseva_ai
+      POSTGRES_USER: janseva
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-janseva_dev_pass}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - janseva_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U janseva -d janseva_ai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: janseva-backend
+    ports:
+      - "8060:8060"
+    environment:
+      DATABASE_URL: postgresql+psycopg://janseva:${POSTGRES_PASSWORD:-janseva_dev_pass}@postgres:5432/janseva_ai
+      SECRET_KEY: ${SECRET_KEY:-janseva-compose-secret-change-me}
+      CORS_ORIGINS: http://localhost:3060,http://127.0.0.1:3060
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-qwen2.5:3b}
+      OLLAMA_COMPLEX_MODEL: ${OLLAMA_COMPLEX_MODEL:-qwen3:4b}
+      OLLAMA_EMBED_MODEL: ${OLLAMA_EMBED_MODEL:-nomic-embed-text:latest}
+      OLLAMA_ENABLED: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - janseva_uploads:/app/uploads
+      - janseva_reports:/app/reports
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8060/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8060
+    container_name: janseva-frontend
+    ports:
+      - "3060:3060"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  janseva_pgdata:
+  janseva_uploads:
+  janseva_reports:

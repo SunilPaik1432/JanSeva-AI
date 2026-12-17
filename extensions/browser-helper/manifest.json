@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "JanSeva AI Public Guide (Optional Helper)",
+  "version": "6.0.0.2",
+  "description": "Search the local JanSeva scheme catalog using a manually entered query. No page data is read.",
+  "host_permissions": ["http://localhost/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "JanSeva AI Helper"
+  }
+}

@@ -1,0 +1,443 @@
+[
+  {
+    "id": "V6-01",
+    "requirement": "Batch 1: top-left Dashboard switch and authenticated Home switch with preserved sidebar",
+    "status": "PASS",
+    "evidence": "scripts/verify_rc_switch.py: 16 guest checks plus login, dashboard, collapse, home, mobile switch, developer, admin denial and ERP persistence.",
+    "gap": "Chromium only."
+  },
+  {
+    "id": "V6-02",
+    "requirement": "Batch 1: 768px branding clipping and responsive header",
+    "status": "PASS",
+    "evidence": "verify_rc_switch.py viewport checks; verify_janseva.py 37/37 including 768x1024 tablet and 390x844 mobile zero overflow; contrast audit 16 viewport states with zero overflow.",
+    "gap": "Firefox and WebKit untested."
+  },
+  {
+    "id": "V6-03",
+    "requirement": "Batch 1: visible AI Chat model label without hidden-detail ambiguity",
+    "status": "PASS",
+    "evidence": "tests/e2e/verify_janseva.py waits for visible data-testid=model-used and expands its own execution details; 37/37 E2E passed. Frontend typecheck and lint passed.",
+    "gap": "Live model quality depends on installed Ollama models."
+  },
+  {
+    "id": "V6-04",
+    "requirement": "Batch 1: stale evidence/rc1/verify_v5.log workflow failure",
+    "status": "PASS",
+    "evidence": "tests/e2e/verify_v5.py rerun against fresh build: PASS mobile spreadsheet, export, claim warning and GST; exact formatted gross total is 1,180.00.",
+    "gap": "None for this scoped workflow."
+  },
+  {
+    "id": "V6-05",
+    "requirement": "Batch 1: health endpoint discovery and hosting probe alias",
+    "status": "PASS",
+    "evidence": "RC2 /api/health and /health, /ready checks database availability.",
+    "gap": "Hosted health not observed."
+  },
+  {
+    "id": "V6-06",
+    "requirement": "Batch 1: local Ollama connectivity after backend restart",
+    "status": "PASS",
+    "evidence": "Live PostgreSQL and Ollama connected. Fresh QA qwen2.5:3b stream.",
+    "gap": "Local only."
+  },
+  {
+    "id": "V6-07",
+    "requirement": "Batch 1: latest frontend build served",
+    "status": "PASS",
+    "evidence": "Docker frontend HTTP 200 and 38 static pages, RC2 footer observed.",
+    "gap": "None locally."
+  },
+  {
+    "id": "V6-08",
+    "requirement": "Batch 1: PWA cache isolation preserved",
+    "status": "PASS",
+    "evidence": "node --test tests/e2e/verify_sw.mjs: 3 passed, covering unrelated cache preservation, private/query/RSC/API bypass and public-only offline refresh.",
+    "gap": "Installed-client upgrade matrix remains limited."
+  },
+  {
+    "id": "V6-09",
+    "requirement": "v6 customizable dashboard profiles and widget layout",
+    "status": "PASS",
+    "evidence": "Alembic revision c7a6e5d4f3b2 creates dashboard_profiles; test_v6.py CRUD/activation/isolation passed; verify_v6.py browser create, activate, reload persistence, widget toggle persistence passed.",
+    "gap": "Density setting is stored/validated but not yet applied to visual layout."
+  },
+  {
+    "id": "V6-10",
+    "requirement": "v6 dashboard favorite quick links",
+    "status": "PASS",
+    "evidence": "dashboard_favorites table, /api/v6/dashboard/favorites routes, safe internal-href validation, owner isolation in test_v6.py; add/remove flow in verify_v6.py.",
+    "gap": "Fixed category/sort preset controls are minimal."
+  },
+  {
+    "id": "V6-11",
+    "requirement": "v6 citizen reminders",
+    "status": "PASS",
+    "evidence": "citizen_reminders table, /api/v6/reminders routes, due-date validation, overdue calculation, complete/delete and owner isolation in test_v6.py; browser add/complete/delete in verify_v6.py.",
+    "gap": "In-app storage only. EMAIL/BOTH channel labels do not send email; push delivery not implemented."
+  },
+  {
+    "id": "V6-12",
+    "requirement": "v6 universal contextual Copilot",
+    "status": "PARTIAL",
+    "evidence": "AppShell passes sanitized page label. Chromium confirmed fresh dashboard chat, opt-in off, live qwen2.5:3b.",
+    "gap": "Guidance can be generic. No privileged live-page data extraction."
+  },
+  {
+    "id": "V6-13",
+    "requirement": "v6 provider-agnostic AI abstraction with zero-cost default",
+    "status": "PASS",
+    "evidence": "app/services/ai_providers.py supports ollama, openai_compatible and deterministic fallback; test_v6.py verifies status redaction, configured hosted adapter via mocked HTTP, missing-key failure and deterministic fallback.",
+    "gap": "A real hosted provider call was not made because no paid credentials were used."
+  },
+  {
+    "id": "V6-14",
+    "requirement": "v6 configurable user-scoped object storage",
+    "status": "PARTIAL",
+    "evidence": "Local/database isolation tests and S3 mock passed.",
+    "gap": "No live S3 bucket or cloud persistence test."
+  },
+  {
+    "id": "V6-15",
+    "requirement": "v6 Alembic revision 006 and PostgreSQL parity",
+    "status": "PASS",
+    "evidence": "PostgreSQL scratch 006 to 007, original volume restart and pg_dump/restore probe passed. See RC2_CHECKPOINT.md.",
+    "gap": "Full historical data equivalence was not measured."
+  },
+  {
+    "id": "V6-16",
+    "requirement": "v6 INR 0 deployment configuration",
+    "status": "PASS",
+    "evidence": "Render blueprint with /ready, deterministic provider, database storage and Vercel frontend config.",
+    "gap": "Deployment requires authorization."
+  },
+  {
+    "id": "V6-17",
+    "requirement": "v6 production security hardening",
+    "status": "PASS",
+    "evidence": "SESSION_COOKIE_SECURE wiring, HSTS in production/secure mode, Permissions-Policy, ENABLE_PUBLIC_DEMO gate, internal-only favorite/reminder href validation, auth/owner isolation tests; test_v6.py covers demo gate and HSTS.",
+    "gap": "Shared demo account remains writable when intentionally enabled; full Ruff debt is open."
+  },
+  {
+    "id": "V6-18",
+    "requirement": "Core citizen schemes, eligibility, saved schemes and application tracking",
+    "status": "PASS",
+    "evidence": "Historical v4/v5 tests and verify_janseva.py 37/37 cover catalog search, scheme sources, eligibility wizard, saved schemes, dashboard and reports.",
+    "gap": "Scheme details still require periodic official-source review."
+  },
+  {
+    "id": "V6-19",
+    "requirement": "25-agent orchestration",
+    "status": "PARTIAL",
+    "evidence": "25 unique capability names. OpenAPI resolves 24 API destinations. Chat page and voice control exist. MCP operation test ran every registered tool.",
+    "gap": "Endpoint coverage does not establish output quality for all responsibilities. Physical speech testing outstanding."
+  },
+  {
+    "id": "V6-20",
+    "requirement": "Visual workflow builder",
+    "status": "PASS",
+    "evidence": "Validated snapshot, replay, approval, continuation and cancellation in isolated API and Chromium runs.",
+    "gap": "Deadlines and cancellation are cooperative at step boundaries. Approval expiry checked on control."
+  },
+  {
+    "id": "V6-21",
+    "requirement": "Research, fact intelligence, memory, fraud and voice",
+    "status": "PARTIAL",
+    "evidence": "Opt-in disabled by default. Local profile eligibility, no raw profile in model prompt, cache and memory checks passed.",
+    "gap": "Voice permissions and claim quality remain open."
+  },
+  {
+    "id": "V6-22",
+    "requirement": "Citizen, family, life-event and readiness tools",
+    "status": "PASS",
+    "evidence": "verify_janseva.py passes Family Profiles and potential benefits, 10-stage Citizen Journey, All-India states/UTs directory, Knowledge Graph, citizen services, certificates and readiness score.",
+    "gap": "State-specific service details remain curated snapshots."
+  },
+  {
+    "id": "V6-23",
+    "requirement": "Government knowledge-base source verification",
+    "status": "PARTIAL",
+    "evidence": "105 records including 21 field checked, 83 pending and one synthetic. See V5_SOURCE_REVIEW.tsv.",
+    "gap": "20 partial reviews and one outdated window. Additional fields require review."
+  },
+  {
+    "id": "V6-24",
+    "requirement": "Agriculture workspace",
+    "status": "PASS",
+    "evidence": "test_v4.py and verify_janseva.py pass crop profit Decimal calculation, agriculture workspace rendering and related domain directories.",
+    "gap": "No v6-specific agriculture expansion."
+  },
+  {
+    "id": "V6-25",
+    "requirement": "Expanded ERP, CRM and finance intelligence, including personal finance",
+    "status": "PARTIAL",
+    "evidence": "Statement-to-cash-ledger matching with duplicate handling, date and owner isolation, bank/book difference, 30/60/90 day projections, ERP refund correction.",
+    "gap": "Read-only reconciliation. No bank sync, full double-entry posting or accountant signoff."
+  },
+  {
+    "id": "V6-26",
+    "requirement": "Document, OCR, PDF and office suite",
+    "status": "PASS",
+    "evidence": "Full backend suite plus verify_janseva.py pass OCR sample, PII redaction, PDF/bundle tools, DOCX export, safe spreadsheet formulas/CSV, text redaction and Office UI; verify_v5.py passes mobile spreadsheet and GST workflow.",
+    "gap": "Native DOCX/XLSX round-trip editing, layout-preserving scan redaction and full camera scanner workflow remain unsupported."
+  },
+  {
+    "id": "V6-27",
+    "requirement": "Career, education, public services, developer platform, admin and security",
+    "status": "PASS",
+    "evidence": "test_phase3.py, test_v5.py and verify_janseva.py pass career/RTI studio, public services, developer keys/webhooks, admin console, 2FA/security/privacy export, metrics and admin eval labs.",
+    "gap": "External partner integrations and real webhook delivery to third parties are untested."
+  },
+  {
+    "id": "V6-28",
+    "requirement": "23-locale localization and accessibility",
+    "status": "PARTIAL",
+    "evidence": "23 dictionaries with 81 explicit keys each. RTL ur, ks, sd. 3 Vitest passes.",
+    "gap": "Hardcoded page text remains. Native and screen reader review required."
+  },
+  {
+    "id": "V6-29",
+    "requirement": "PWA and cross-platform wrappers",
+    "status": "PARTIAL",
+    "evidence": "PWA manifest, service worker registration, offline fallback and 3/3 Node cache-policy tests pass.",
+    "gap": "No native Android/iOS/desktop wrapper packages or app-store builds were added."
+  },
+  {
+    "id": "V6-30",
+    "requirement": "Expanded deterministic evaluation toward 500 cases",
+    "status": "PASS",
+    "evidence": "Combined 500 deterministic cases passed with non-admin denial, test_v6_rc2.py.",
+    "gap": "Does not measure live model quality."
+  },
+  {
+    "id": "V6-31",
+    "requirement": "Reliability and observability",
+    "status": "PARTIAL",
+    "evidence": "Health endpoints, X-Correlation-ID headers, structured audit/observability endpoints, metrics, deferred jobs and worker recovery tests pass in the 42-test suite.",
+    "gap": "No automated backup restore drill, external uptime monitoring or multiworker lease stress test in v6."
+  },
+  {
+    "id": "V6-32",
+    "requirement": "Security acceptance",
+    "status": "PARTIAL",
+    "evidence": "Bandit and Ruff CI passed. npm production audit clean after PostCSS override. Production defaults validated.",
+    "gap": "No complete Python or image advisory scan. Historical style debt unmeasured."
+  },
+  {
+    "id": "V6-33",
+    "requirement": "Requirement ledger, progress and recovery documentation",
+    "status": "PASS",
+    "evidence": "docs/V6_REQUIREMENTS.md, docs/V6_REQUIREMENTS.json, docs/V6_PROGRESS.json, docs/V6_RECOVERY.md; historical master/v5 matrices preserved.",
+    "gap": "None."
+  },
+  {
+    "id": "V6-34",
+    "requirement": "KALNYX draft and demo guide",
+    "status": "PASS",
+    "evidence": "docs/KALNYX_V6_DRAFT.md describes a local synthetic demo and evidence pointers; no submission or publication performed.",
+    "gap": "Official KALNYX challenge track, deadline and upload schema remain unconfirmed."
+  },
+  {
+    "id": "V6-35",
+    "requirement": "Public online deployment and live URL",
+    "status": "EXCLUDED",
+    "evidence": "User instruction prohibits external deployment/push/submission in this session. Zero-cost configuration is present but not applied.",
+    "gap": "Operator must create Neon/Render/Vercel resources, set env vars and deploy manually. No public URL exists yet."
+  },
+  {
+    "id": "V6-36",
+    "requirement": "External government integrations (DigiLocker, UMANG, API Setu, BHASHINI, e-Sign)",
+    "status": "BLOCKED",
+    "evidence": "No authorized credentials or onboarding available; no fake integrations added.",
+    "gap": "Requires institutional credentials and official API approval."
+  },
+  {
+    "id": "V6-37",
+    "requirement": "Cross-browser, physical microphone and dual-model residency",
+    "status": "OPEN",
+    "evidence": "Chromium tests passed; physical mic and Firefox/WebKit were not runnable; Ollama local models verified installed but not simultaneously benchmarked in v6.",
+    "gap": "Manual browser/microphone testing and >8GB RAM benchmark remain open."
+  },
+  {
+    "id": "V6-38",
+    "requirement": "External spend INR 0",
+    "status": "PASS",
+    "evidence": "No paid service, credential, cloud resource, package or submission was purchased or created; local Ollama and deterministic fallback used.",
+    "gap": "Optional hosted AI or S3 may cost money if an operator configures them later."
+  },
+  {
+    "id": "V6-39",
+    "requirement": "Approval gate stops following nodes",
+    "status": "PASS",
+    "evidence": "test_v6_rc2.py trace assertion",
+    "gap": ""
+  },
+  {
+    "id": "V6-40",
+    "requirement": "Workflow cancellation during execution",
+    "status": "PASS",
+    "evidence": "test_cancel_between_running_steps and browser replay cancellation passed.",
+    "gap": "In-flight calls may complete before cancellation takes effect."
+  },
+  {
+    "id": "V6-41",
+    "requirement": "Workflow deadline enforcement",
+    "status": "PASS",
+    "evidence": "Per-run absolute deadline stored in output JSON. Expired approval continuation test passed.",
+    "gap": "No hard interruption inside a blocking tool."
+  },
+  {
+    "id": "V6-42",
+    "requirement": "Production host rejection",
+    "status": "PASS",
+    "evidence": "test_rc2_production.py",
+    "gap": ""
+  },
+  {
+    "id": "V6-43",
+    "requirement": "Production seed without user accounts",
+    "status": "PASS",
+    "evidence": "test_rc2_production.py",
+    "gap": ""
+  },
+  {
+    "id": "V6-44",
+    "requirement": "Readiness returns safe 503 on DB fault",
+    "status": "PASS",
+    "evidence": "test_rc2_production.py",
+    "gap": ""
+  },
+  {
+    "id": "V6-45",
+    "requirement": "Document version restore isolation",
+    "status": "PASS",
+    "evidence": "test_v6_rc2.py",
+    "gap": ""
+  },
+  {
+    "id": "V6-46",
+    "requirement": "Editable OCR field mapping",
+    "status": "PASS",
+    "evidence": "test_v6_rc2.py and browser",
+    "gap": ""
+  },
+  {
+    "id": "V6-47",
+    "requirement": "Memory export and deletion",
+    "status": "PASS",
+    "evidence": "test_v6_rc2.py",
+    "gap": ""
+  },
+  {
+    "id": "V6-48",
+    "requirement": "Dashboard order persistence",
+    "status": "PASS",
+    "evidence": "verify_v6_rc2.py",
+    "gap": ""
+  },
+  {
+    "id": "V6-49",
+    "requirement": "Dashboard density reload",
+    "status": "PASS",
+    "evidence": "Isolated Chromium compact layout persisted across reload.",
+    "gap": ""
+  },
+  {
+    "id": "V6-50",
+    "requirement": "PostgreSQL binding restricted to loopback",
+    "status": "PASS",
+    "evidence": "docker port 127.0.0.1:5433",
+    "gap": ""
+  },
+  {
+    "id": "V6-51",
+    "requirement": "Physical device installation",
+    "status": "MANUAL",
+    "evidence": "Not accepted",
+    "gap": "Check iOS and Android"
+  },
+  {
+    "id": "V6-52",
+    "requirement": "Native review of translations",
+    "status": "MANUAL",
+    "evidence": "Not accepted",
+    "gap": "Review all languages, especially low-resource drafts"
+  },
+  {
+    "id": "V6-53",
+    "requirement": "Hosted restart persistence",
+    "status": "BLOCKED",
+    "evidence": "Not accepted",
+    "gap": "Requires authorized deployment"
+  },
+  {
+    "id": "V6-54",
+    "requirement": "Active chat reply model label",
+    "status": "PASS",
+    "evidence": "Fresh conversation qwen2.5:3b in evidence/rc2-copilot.log",
+    "gap": ""
+  },
+  {
+    "id": "V6-55",
+    "requirement": "Sindhi right-to-left layout direction",
+    "status": "PASS",
+    "evidence": "i18n.test.ts",
+    "gap": ""
+  },
+  {
+    "id": "V6-56",
+    "requirement": "Extension popup in Chromium",
+    "status": "PASS",
+    "evidence": "Unpacked Chromium extension popup returned MUDRA results from local backend.",
+    "gap": "Chromium only."
+  },
+  {
+    "id": "V6-57",
+    "requirement": "Approval continuation on the saved graph",
+    "evidence": "Approved gate continued once. A new replay paused for its own decision.",
+    "status": "PASS",
+    "gap": "Scoped to local checks."
+  },
+  {
+    "id": "V6-58",
+    "requirement": "Chat profile minimization",
+    "evidence": "Prompt assertions and fresh opt-out Chromium stream.",
+    "status": "PASS",
+    "gap": "Scoped to local checks."
+  },
+  {
+    "id": "V6-59",
+    "requirement": "All 51 registered MCP operations",
+    "evidence": "test_stdio_operations exercised registered tools with synthetic data and invalid requests.",
+    "status": "PASS",
+    "gap": "Scoped to local checks."
+  },
+  {
+    "id": "V6-60",
+    "requirement": "Cash reconciliation isolation",
+    "evidence": "test_statement_reconciliation and browser comparison.",
+    "status": "PASS",
+    "gap": "Scoped to local checks."
+  },
+  {
+    "id": "V6-61",
+    "requirement": "Cash scenario calculations",
+    "evidence": "Paise-based cash balances, daily average projection and refund regression.",
+    "status": "PASS",
+    "gap": "Scoped to local checks."
+  },
+  {
+    "id": "V6-62",
+    "requirement": "Render and Vercel file defaults",
+    "evidence": "scripts/check_rc2_deployment.py passed locally.",
+    "status": "PASS",
+    "gap": "Scoped to local checks."
+  },
+  {
+    "id": "V6-63",
+    "requirement": "Production npm advisories",
+    "evidence": "npm audit --omit=dev reported zero after updating PostCSS.",
+    "status": "PASS",
+    "gap": "Scoped to local checks."
+  }
+]

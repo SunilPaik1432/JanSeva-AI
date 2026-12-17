@@ -1,0 +1,37 @@
+# Zero-cost Render Blueprint for the JanSeva AI v6 backend.
+# Pair with a free Neon PostgreSQL database and a Vercel Hobby frontend.
+# This file is configuration only; no cloud resources have been created.
+services:
+  - type: web
+    name: janseva-ai-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    region: singapore
+    healthCheckPath: /ready
+    autoDeploy: false
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      # Free instances have no local Ollama daemon; deterministic fallback stays at INR 0.
+      - key: OLLAMA_ENABLED
+        value: "false"
+      - key: AI_PROVIDER
+        value: deterministic
+      # No persistent disk on free instances: store uploaded objects in PostgreSQL.
+      - key: STORAGE_BACKEND
+        value: database
+      # Production must use a fresh database without local demo accounts.
+      - key: ENABLE_PUBLIC_DEMO
+        value: "false"
+      - key: ENABLE_ADMIN
+        value: "false"

@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+.turbo/
+
+# Environment & Local Data
+.env
+.env.local
+.env.*.local
+*.db
+*.sqlite
+*.sqlite3
+backend/data/
+backend/uploads/
+backend/reports/
+backend/backups/
+*.tsbuildinfo
+backend/.vault_key
+/.vault_key
+/backups/
+/data/
+.env.*
+!.env.example
+.janseva-pids.json
+.tools/
+release/
+*.key
+
+# Test & IDE
+playwright-report/
+test-results/
+.vscode/
+.idea/
+*.log

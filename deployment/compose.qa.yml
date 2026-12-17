@@ -1,0 +1,28 @@
+# Test-only stack with disposable storage, random loopback ports and no model calls.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${JANSEVA_QA_PASSWORD:?set a temporary QA password}
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  api:
+    build: ../backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:${JANSEVA_QA_PASSWORD}@db/postgres
+      SECRET_KEY: ${JANSEVA_QA_SECRET:?set a temporary QA secret}
+      OLLAMA_ENABLED: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1::8060"
+  web:
+    build: ../frontend
+    ports:
+      - "127.0.0.1::3060"

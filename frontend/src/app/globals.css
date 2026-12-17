@@ -1,0 +1,247 @@
+@import "../styles/tokens.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.a11y-large-text {
+  font-size: 115%;
+}
+
+.a11y-high-contrast {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f1f5f9;
+  --text-primary: #000000;
+  --text-secondary: #0f172a;
+  --text-muted: #1e293b;
+  --border-subtle: #000000;
+}
+
+.dark.a11y-high-contrast {
+  --bg-page: #000000;
+  --bg-surface: #000000;
+  --bg-surface-muted: #0f172a;
+  --text-primary: #ffffff;
+  --text-secondary: #f8fafc;
+  --text-muted: #e2e8f0;
+  --border-subtle: #ffffff;
+}
+
+.a11y-reduced-motion *,
+.a11y-reduced-motion *::before,
+.a11y-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Native form control readability in both themes */
+input,
+select,
+textarea {
+  color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+select option {
+  background-color: #ffffff;
+  color: #0b1e36;
+}
+
+.dark select option {
+  background-color: #0b192c;
+  color: #f8fafc;
+}
+
+/* Enterprise surface tokens */
+.card-surface {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-card);
+}
+
+.card-surface-elevated {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-elevated);
+  border-radius: var(--radius-card);
+}
+
+/* Guaranteed accessible contrast across utility usage in Light & Dark themes */
+:not(.dark) .text-slate-500,
+:not(.dark) .text-slate-400 {
+  color: #475569;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: #cbd5e1;
+}
+
+:not(.dark) .text-slate-600 {
+  color: #334155;
+}
+
+.dark .text-slate-600 {
+  color: #e2e8f0;
+}
+
+:not(.dark) .text-rose-600 {
+  color: #be123c;
+}
+
+.dark .text-rose-600 {
+  color: #fda4af;
+}
+
+.dark .text-teal-600 {
+  color: #2dd4bf;
+}
+
+.dark .text-teal-700 {
+  color: #5eead4;
+}
+
+:not(.dark) .text-emerald-600 {
+  color: #047857;
+}
+
+.bg-emerald-600 {
+  background-color: #047857;
+}
+
+.dark .text-emerald-600,
+.dark .text-emerald-700 {
+  color: #6ee7b7;
+}
+
+.dark .text-amber-600,
+.dark .text-amber-700 {
+  color: #fcd34d;
+}
+
+.dark .text-navy-900 {
+  color: #f8fafc;
+}
+
+.dark .bg-teal-50 {
+  background-color: rgba(15, 118, 110, 0.28);
+}
+
+.dark .bg-emerald-50 {
+  background-color: rgba(6, 95, 70, 0.35);
+}
+
+.dark .bg-slate-100 {
+  background-color: #162a47;
+  color: #e2e8f0;
+}
+
+.dark .border {
+  border-color: var(--border-subtle);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Hero surface layers grid OVER gradient cleanly instead of clobbering background-image */
+.hero-surface {
+  background-color: #0b1e36;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, #06111e 0%, #0b1e36 52%, #0f5f5c 100%);
+  background-size: 22px 22px, 100% 100%;
+  color: #ffffff;
+}
+
+/* Standardized Button Primitives */
+.btn-primary {
+  background-color: var(--brand-navy-900);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.625rem;
+  transition: background-color 150ms ease, transform 100ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-navy-800);
+}
+
+.dark .btn-primary {
+  background-color: #0f766e;
+  color: #ffffff;
+}
+
+.dark .btn-primary:hover:not(:disabled) {
+  background-color: #0d9488;
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  font-weight: 600;
+  border-radius: 0.625rem;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-surface-muted);
+  border-color: var(--brand-accent);
+}
+
+.office :is(button, input:not([type=checkbox]), textarea, select) {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: .625rem .875rem;
+  border-radius: .65rem;
+  font-size: .875rem;
+}
+.office :is(input:not([type=checkbox]), textarea, select) { width: 100%; }
+.office button { font-weight: 600; }
+.office button:disabled { opacity: .55; }
+.office button:hover { border-color: #0d9488; }
+.office button[aria-pressed=true], .office form button {
+  background: #0f766e;
+  color: white;
+}
+.office h2 { font-size: 1.125rem; font-weight: 600; }
+main :is(input, select, textarea) { min-width: 0; max-width: 100%; }
+main :is(button, a, input, select, textarea, summary):focus-visible,
+header :is(button, a, select, summary):focus-visible { outline: 3px solid #0d9488; outline-offset: 3px; }
+header select option, main select option { color: var(--text-primary); background: var(--bg-surface); }
+@media (max-width: 390px) {
+  header[role="banner"] { gap: .2rem; }
+  .office :is(button, input:not([type=checkbox]), textarea, select) { padding-inline: .65rem; }
+}
+.office fieldset { min-inline-size: 0; overflow-wrap: anywhere; }

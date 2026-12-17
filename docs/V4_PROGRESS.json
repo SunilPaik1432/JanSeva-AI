@@ -1,0 +1,56 @@
+{
+  "project": "JanSeva AI",
+  "version": "4.0.1",
+  "baseline_commit": "bec7329",
+  "active_gate": "V4_0_1_RELEASE",
+  "completed_gates": [
+    "GATE_0",
+    "GATE_1",
+    "GATE_2",
+    "GATE_3",
+    "GATE_4",
+    "GATE_5",
+    "GATE_6",
+    "GATE_7",
+    "GATE_8",
+    "GATE_9",
+    "GATE_10",
+    "GATE_11",
+    "GATE_12",
+    "GATE_13_UI_UX_CONTRAST_V4_0_1"
+  ],
+  "environment_verified": {
+    "docker_compose_stack": "janseva-ai-stack (PostgreSQL 16 + FastAPI + Next.js 15 verified healthy & stopped cleanly)",
+    "alembic_head": "c4e91f02a8d1",
+    "postgresql_public_tables": 76,
+    "ollama": "http://127.0.0.1:11434 (qwen2.5:3b, qwen3:4b, nomic-embed-text:latest)",
+    "tesseract": "5.4.0.20240606 (eng, hin, mar)",
+    "chromium_playwright": "chromium-1259",
+    "unrelated_containers_preserved": [
+      "recallsearch-ai"
+    ]
+  },
+  "tests_executed": {
+    "v4_1_contrast_viewports": "16/16 passed (360x800 to 1920x1080 in Light & Dark; 0 failures; 0 overflow)",
+    "v4_1_contrast_routes": "65/65 passed across 32 routes + Command Palette in Light & Dark (0 failures; 0 overflow)",
+    "playwright_e2e": "37/37 passed (health 76ms, scheme search 33ms, AI chat 160ms)",
+    "frontend_eslint": "0 errors, 0 warnings",
+    "frontend_tsc": "0 errors",
+    "frontend_vitest": "3/3 passed (src/lib/i18n.test.ts)",
+    "next_build": "36/36 routes compiled",
+    "backend_pytest": "23/23 passed (25.63s)",
+    "ruff_critical": "All checks passed (0 errors)",
+    "bandit_security": "0 High; 1 Medium false positive (B104 SSRF deny list in live_research.py:63)",
+    "bounded_load_test": "24 requests, concurrency 4, 0 errors, median 43ms, p95 112ms, max 117ms",
+    "targeted_mutation_test": "3/3 killed",
+    "eval_lab_100": "100/100 passed",
+    "cli_emi": "exit 0, estimated_monthly_emi_inr verified"
+  },
+  "matrix_summary": {
+    "total_applicable": 52,
+    "verified_pass": 45,
+    "blocked": 6,
+    "manual_verification_required": 1,
+    "strict_verified_completion_percent": 86.5
+  }
+}

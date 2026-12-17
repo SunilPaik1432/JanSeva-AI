@@ -1,0 +1,254 @@
+﻿[
+  {
+    "id": "P5-01",
+    "requirement": "Recovery of nine files",
+    "status": "PASS",
+    "evidence": "Archive listing checked against Git status at 559cbcc."
+  },
+  {
+    "id": "P5-02",
+    "requirement": "Historical requirements",
+    "status": "PARTIAL",
+    "evidence": "52 earlier records retained. No standalone master prompt found."
+  },
+  {
+    "id": "P5-03",
+    "requirement": "Backend pytest",
+    "status": "PASS",
+    "evidence": "32 passed, 26 warnings."
+  },
+  {
+    "id": "P5-04",
+    "requirement": "Ruff CI rules",
+    "status": "PASS",
+    "evidence": "E9, F63, F7 and F82 passed."
+  },
+  {
+    "id": "P5-05",
+    "requirement": "Full Ruff configuration",
+    "status": "OPEN",
+    "evidence": "1,106 findings remain across app and tests."
+  },
+  {
+    "id": "P5-06",
+    "requirement": "Bandit",
+    "status": "PASS",
+    "evidence": "Zero findings and scan errors. OAuth bearer protocol literal annotated."
+  },
+  {
+    "id": "P5-07",
+    "requirement": "Catalog size",
+    "status": "PASS",
+    "evidence": "105 unique slugs, including one synthetic record."
+  },
+  {
+    "id": "P5-08",
+    "requirement": "Official evidence",
+    "status": "PARTIAL",
+    "evidence": "Eight scoped checks. See V5_SOURCE_REVIEW.tsv for the pending 96."
+  },
+  {
+    "id": "P5-09",
+    "requirement": "Directory",
+    "status": "PASS",
+    "evidence": "25 named capabilities with API paths or a chat link."
+  },
+  {
+    "id": "P5-10",
+    "requirement": "Independent agent behavior",
+    "status": "OPEN",
+    "evidence": "No validation of 25 independently executing AI models."
+  },
+  {
+    "id": "P5-11",
+    "requirement": "MCP discovery",
+    "status": "PASS",
+    "evidence": "51 registrations, stdio listing and sample invocation."
+  },
+  {
+    "id": "P5-12",
+    "requirement": "MCP behavior",
+    "status": "PARTIAL",
+    "evidence": "Individual verification of every operation remains open."
+  },
+  {
+    "id": "P5-13",
+    "requirement": "Evaluation",
+    "status": "PASS",
+    "evidence": "250 deterministic checks with distinct identifiers."
+  },
+  {
+    "id": "P5-14",
+    "requirement": "Revision 004",
+    "status": "PASS",
+    "evidence": "PostgreSQL 16 upgraded through e91b34a7c210."
+  },
+  {
+    "id": "P5-15",
+    "requirement": "Revision 005",
+    "status": "PASS",
+    "evidence": "PostgreSQL 16 reached b7198fa2d105 and seeded 105 records."
+  },
+  {
+    "id": "P5-16",
+    "requirement": "Deferred jobs",
+    "status": "PASS",
+    "evidence": "Separate worker, owner isolation, retry and queued execution tested."
+  },
+  {
+    "id": "P5-17",
+    "requirement": "Job recovery",
+    "status": "PARTIAL",
+    "evidence": "Recovery endpoint exercised. Multiworker crash and long-running lease scenarios pending."
+  },
+  {
+    "id": "P5-18",
+    "requirement": "Document collaboration",
+    "status": "PASS",
+    "evidence": "Read, edit, owner isolation and revocation tested."
+  },
+  {
+    "id": "P5-19",
+    "requirement": "Checklist sharing",
+    "status": "PARTIAL",
+    "evidence": "Ownership checked. Recipient workflow pending."
+  },
+  {
+    "id": "P5-20",
+    "requirement": "PDF text redaction",
+    "status": "PASS",
+    "evidence": "Synthetic text removal and malformed PDF tests."
+  },
+  {
+    "id": "P5-21",
+    "requirement": "Scans and layout retention",
+    "status": "OPEN",
+    "evidence": "Image and layout retention unsupported by text reconstruction."
+  },
+  {
+    "id": "P5-22",
+    "requirement": "Text editor",
+    "status": "PASS",
+    "evidence": "Versioned content and DOCX export exercised."
+  },
+  {
+    "id": "P5-23",
+    "requirement": "Spreadsheet",
+    "status": "PASS",
+    "evidence": "Formulas, invalid expressions and CSV download tested."
+  },
+  {
+    "id": "P5-24",
+    "requirement": "Office file import",
+    "status": "OPEN",
+    "evidence": "Native DOCX and XLSX round-trip editing pending."
+  },
+  {
+    "id": "P5-25",
+    "requirement": "Finance",
+    "status": "PARTIAL",
+    "evidence": "GST, deposit, prepayment and reference tax cases exercised. Surcharge and special rates excluded."
+  },
+  {
+    "id": "P5-26",
+    "requirement": "Claim screening",
+    "status": "PASS",
+    "evidence": "Fraud warning, insufficient evidence and PMJDY ranking checked."
+  },
+  {
+    "id": "P5-27",
+    "requirement": "Landing and dashboard",
+    "status": "PASS",
+    "evidence": "Separate public layout and authenticated workspace."
+  },
+  {
+    "id": "P5-28",
+    "requirement": "Navigation",
+    "status": "PASS",
+    "evidence": "Collapsible groups, search, command palette and mobile menu."
+  },
+  {
+    "id": "P5-29",
+    "requirement": "Module redesign",
+    "status": "PARTIAL",
+    "evidence": "Office, landing, finance, chat, documents and ERP changed. Further module-specific work remains."
+  },
+  {
+    "id": "P5-30",
+    "requirement": "Offline shell",
+    "status": "PASS",
+    "evidence": "Browser registration and offline fallback passed. Public allowlist excludes private routes."
+  },
+  {
+    "id": "P5-31",
+    "requirement": "Cache upgrades",
+    "status": "PARTIAL",
+    "evidence": "Scoped eviction and network-first navigation implemented. Upgrade from an installed v4 client still needs testing."
+  },
+  {
+    "id": "P5-32",
+    "requirement": "Themes",
+    "status": "PASS",
+    "evidence": "16 viewport checks and 67 Chromium route/theme checks."
+  },
+  {
+    "id": "P5-33",
+    "requirement": "Localization",
+    "status": "PARTIAL",
+    "evidence": "23 choices. New landing strings in English, Hindi, Marathi and Urdu. Other keys still fall back to English."
+  },
+  {
+    "id": "P5-34",
+    "requirement": "Privacy",
+    "status": "PARTIAL",
+    "evidence": "Grant checks, token-bound MCP tools and cache boundaries improved. Database content and email ownership need further hardening."
+  },
+  {
+    "id": "P5-35",
+    "requirement": "Browser workflow",
+    "status": "PASS",
+    "evidence": "37 E2E checks plus the new office test."
+  },
+  {
+    "id": "P5-36",
+    "requirement": "Screenshots",
+    "status": "PASS",
+    "evidence": "Inspected desktop and mobile captures. Mobile clipping corrected."
+  },
+  {
+    "id": "P5-37",
+    "requirement": "Other browser engines",
+    "status": "OPEN",
+    "evidence": "Firefox and WebKit remain untested."
+  },
+  {
+    "id": "P5-38",
+    "requirement": "KALNYX",
+    "status": "PARTIAL",
+    "evidence": "Private draft only. Official rules, deadline and upload schema unconfirmed."
+  },
+  {
+    "id": "P5-39",
+    "requirement": "External publication",
+    "status": "EXCLUDED",
+    "evidence": "User explicitly prohibited submission and publication."
+  },
+  {
+    "id": "P5-40",
+    "requirement": "Release certification",
+    "status": "OPEN",
+    "evidence": "Preview only until open release gates are met."
+  },
+  {
+    "id": "P5-41",
+    "requirement": "Docker Compose smoke test",
+    "status": "PASS",
+    "evidence": "Isolated build and startup, PostgreSQL migration, API counts and office HTTP 200. No restore drill."
+  },
+  {
+    "id": "P5-42",
+    "requirement": "Service worker cache policy",
+    "status": "PASS",
+    "evidence": "Three Node tests cover eviction, private exclusions and offline refresh."
+  }
+]
