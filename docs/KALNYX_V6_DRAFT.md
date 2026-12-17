@@ -1,7 +1,13 @@
 # KALNYX KX-005 - JanSeva AI v6 draft
 
 **Private draft for Sunil Paik**
-Version 6.0.0-rc2 - External spend INR 0 - Local candidate, not published
+Version 6.0.0-rc2 - External spend INR 0 - Live baseline, local candidate
+
+[Live site](https://jan-seva-ai-theta.vercel.app) · [Source](https://github.com/SunilPaik1432/JanSeva-AI)
+
+The live baseline uses deterministic fallback. This local candidate routes consenting chat turns through the configured provider. It omits history, private tools and profile data from hosted requests. Hosted generation is buffered for redaction before SSE delivery. Live inference and restart persistence remain unverified.
+
+Next.js and React provide the interface on Vercel. FastAPI on Render runs retrieval, eligibility rules and workflows. SQLAlchemy connects to Neon PostgreSQL. See TEST_REPORT.md for evidence and docs/DEPLOYMENT_GUIDE.md for installation.
 
 JanSeva AI is an independent citizen-services workspace. It helps people explore 105 seeded public-scheme records, check likely eligibility with deterministic rules, prepare documents, track reminders and run local business tools. AI features prefer local Ollama and fall back to deterministic logic. Final decisions remain with the responsible government authority.
 
@@ -12,7 +18,7 @@ JanSeva AI is an independent citizen-services workspace. It helps people explore
 3. **Contextual assistant:** Use the header **Copilot** link (visible at desktop XL width) to open chat with a prefilled page prompt. Ask "What is the annual support under PM-KISAN?" and point out the visible model label and expandable execution details. Explain Ollama local mode versus deterministic fallback.
 4. **Citizen tools:** Open Schemes to inspect seeded records and sources, run the Eligibility Wizard, open Family Benefits/Journey, and show the fraud warning flow. Keep source counts honest: 105 catalog rows, with 88 source-review rows still pending and one synthetic example.
 5. **Office and finance:** Open Office, evaluate a safe spreadsheet formula, export CSV, and open Finance & Utilities to show GST calculation. Open ERP to show inventory/POS and connected workspace data.
-6. **Platform and deployment:** In Admin, show evaluation labs and the Platform services strip (version 6.0.0-rc2, provider name, storage backend). Show `/health` and `/api/health` parity. Explain that free-tier configuration is ready in `render.yaml`, `frontend/vercel.json` and `deployment/FREE_TIER_DEPLOYMENT.md`, but no cloud resources or public URL were created.
+6. **Platform and deployment:** In Admin, show evaluation labs and the Platform services strip (version 6.0.0-rc2, provider name, storage backend). Show `/health` and `/api/health` parity. Explain that free-tier configuration is ready in `render.yaml`, `frontend/vercel.json` and `deployment/FREE_TIER_DEPLOYMENT.md`, and show the live homepage. Label any mocked model demonstration explicitly.
 
 ## Evidence to cite
 
@@ -28,6 +34,10 @@ The local v6 candidate demonstrates a customizable citizen dashboard, visible AI
 ## RC2 recording insert
 
 Use a disposable account. Show the density selector and reorder widgets, then reload. Save a harmless memory, export it and remove it. Map synthetic OCR fields, compare document versions and replay a read-only workflow. Show a pending approval stopping the trace, followed by explicit approval and continuation. Ask Copilot from the dashboard and point to the model label for the new answer. State whether fallback was used. End with 500 deterministic checks, 21 partial or dated source reviews across 105 records and the review backlog. Keep credentials, real identities, generated exports and unrelated tabs off camera. The proposed duration is an editorial choice.
+
+## Public walkthrough
+
+Open the live site and sign in with a disposable account. Search for National Career Service and show the no-fee source. Run a synthetic assessment and distinguish missing evidence from eligibility. Demonstrate the document workflow with a plain synthetic note. Show fallback honestly. Record hosted generation only after a successful post-deploy check. Close with workflow approval and the limits of advisory screening.
 
 ## Before any submission
 

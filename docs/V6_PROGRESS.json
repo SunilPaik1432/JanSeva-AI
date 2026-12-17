@@ -1,20 +1,19 @@
 {
   "version": "6.0.0-rc2",
-  "status": "local-partial",
+  "status": "cloud-partial",
   "updated_at": "2026-12-17",
-  "baseline_commit": "559cbcc",
+  "baseline_commit": "6197ef4",
   "spend_inr": 0,
-  "public_deployment": false,
+  "public_deployment": true,
   "counts": {
-    "PASS": 47,
+    "PASS": 48,
     "PARTIAL": 10,
-    "EXCLUDED": 1,
     "BLOCKED": 2,
     "OPEN": 1,
     "MANUAL": 2
   },
   "measured": {
-    "backend": 53,
+    "backend": 55,
     "production_focused": 1,
     "deterministic": 500,
     "live_sample": "qwen2.5:3b 12926 ms profile opt-in off",
@@ -24,8 +23,8 @@
     "paths": 225,
     "locales": 23,
     "explicit_keys_each": 81,
-    "field_checked": 21,
-    "pending": 83,
+    "field_checked": 22,
+    "pending": 82,
     "synthetic": 1,
     "head": "f3b1c8d2e904",
     "visual_before_chat_fix": {
@@ -44,7 +43,7 @@
     "baseline_commit": "559cbcc",
     "updated_at": "2026-12-17",
     "spend_inr": 0,
-    "public_deployment": false,
+    "public_deployment": true,
     "batches": {
       "batch_1_rc1_fixes": {
         "status": "verified",
@@ -133,10 +132,10 @@
       "locales": 23
     },
     "blockers": [
-      "public deployment URL not created by instruction",
+      "live hosted inference unverified",
       "free hosting has no local Ollama; deterministic fallback is default for cloud",
       "external government integrations require credentials/approval",
-      "hosted AI key requires user-supplied credentials",
+      "verify free model availability privately before smoke test",
       "physical microphone, Firefox and WebKit untested",
       "official KALNYX rules/deadline/schema unconfirmed",
       "postgresql parity for revision 006 not yet tested",
@@ -144,9 +143,11 @@
       "full 500-case evaluation, full locale translation and native wrappers remain open"
     ],
     "next": [
-      "operator may follow deployment/FREE_TIER_DEPLOYMENT.md to provision Neon/Render/Vercel manually",
+      "approve reviewed diff before publishing to existing services",
       "verify /health on deployed backend and set NEXT_PUBLIC_API_URL before Vercel build",
       "continue remaining PARTIAL/OPEN v6 rows before claiming full v6 completion"
     ]
-  }
+  },
+  "website": "https://jan-seva-ai-theta.vercel.app",
+  "candidate_deployed": false
 }

@@ -16,3 +16,7 @@
 - **New Enterprise Domains (`/agriculture`, `/finance-utilities`, `/erp`, `/public-services`):** Agriculture crop surplus profit (`Decimal`), CSV bank statement categorizer, Housing rent-vs-buy, PM Surya Ghar solar payback, NDMA SACHET/welfare/compliance directories, Connected Business ERP (SKU inventory, atomic POS sales/purchases/reversals, parties, payroll, SLM/WDV asset depreciation, Kanban tasks).
 - **Office, GraphRAG, 100-Case Eval & CLI/Extension:** Added `python-docx` DOCX export, formula-safe CSV export, QR/shortener link safety checker, read-only allowlisted NL analytics, GraphRAG neighborhood builder, 100-Case Eval Lab (`100/100`), `sdk/cli/janseva_cli.py`, and `extensions/browser-helper` (Manifest v3).
 - **Enterprise Design System & 23 Languages:** Added `tokens.css`, `EnterpriseUI.tsx`, `CommandPalette.tsx` (`Ctrl+K`), breadcrumbs, skip-link, offline auth-token persistence fix (`api.ts` + `AppContext.tsx`), and 22 Scheduled Indian Languages + English with `ur`/`ks` RTL directionality.
+
+## 2026-12-17 · Unreleased cloud candidate
+
+Added per-turn hosted consent, configured model routing, safe Markdown, session guards, OCR language packages and archive completeness checks.

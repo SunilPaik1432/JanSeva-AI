@@ -1,4 +1,4 @@
-param([ValidateSet('rc2','rc2-final')][string]$Candidate='rc2')
+param([ValidateSet('rc2','rc2-final','cloud-rc','security-rc')][string]$Candidate='rc2')
 # Run at repository root. Package working source, never repository metadata or runtime data.
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -8,7 +8,7 @@ $files=git ls-files -co --exclude-standard
 if ($LASTEXITCODE) {throw 'Cannot inventory source'}
 $selected=$files | Where-Object {
   $_ -match '^(backend/(app/|tests/|alembic/|Dockerfile$|\.dockerignore$|alembic.ini$|pytest.ini$|requirements.txt$)|frontend/(src/|public/|[^/]+$)|docs/|scripts/|sdk/|extensions/|deployment/|tests/|\.github/workflows/|[^/]+$)' -and
-  $_ -notmatch '(^|/)(\.env($|\.)|\.vault|\.git/|node_modules|backups|uploads|reports|evidence|__pycache__|\.venv)' -and
+  $_ -notmatch '(^|/)(\.env($|\.)|\.vault|\.git/|(node_modules|backups|uploads|reports|evidence|__pycache__|\.venv)/)' -and
   $_ -match '(Dockerfile|LICENSE|\.(py|md|yml|json|tsv|tsx|ts|yaml|ps1|mjs|gitignore|dockerignore|ini|mako|txt|conf|html|js|svg|css))$' -and
   (Test-Path -LiteralPath $_ -PathType Leaf)
 }
@@ -26,6 +26,9 @@ try {
 } finally {$zip.Dispose()}
 $zip=[IO.Compression.ZipFile]::OpenRead($dest)
 try {
+  foreach($f in ($files | Where-Object { $_ -match '^backend/(app|alembic)/.*[.]py$' })){
+    if (!$zip.GetEntry($f)) {throw "Missing source $f"}
+  }
   foreach($f in 'backend/alembic/versions/007_v6_rc2_ai.py','frontend/src/lib/i18n.ts','docs/V6_PROGRESS.json','frontend/package-lock.json','render.yaml','docker-compose.yml'){
     if (!$zip.GetEntry($f)) {throw "Missing $f"}
   }

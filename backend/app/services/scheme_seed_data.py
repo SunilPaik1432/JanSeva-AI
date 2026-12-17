@@ -823,7 +823,7 @@ SCHEMES_DATA = [
         "jurisdiction": "central",
         "state_name": None,
         "responsible_authority": "Ministry of Labour and Employment, Government of India",
-        "short_description": "100% free official job-matching, career counseling, and skill-resource portal for Indian citizens aged 14+.",
+        "short_description": "100% free official job-matching, career counseling, and skill-resource portal for job seekers.",
         "detailed_description": (
             "NCS (ncs.gov.in) connects job seekers with employers, career counselors, and vocational guidance across India "
             "with zero registration or application fees."
@@ -837,7 +837,7 @@ SCHEMES_DATA = [
         "official_info_url": "https://www.ncs.gov.in",
         "verification_status": "VERIFIED",
         "exclusions": ["Government does not charge any registration or placement fee on NCS."],
-        "uncertainty_notes": "Job selection depends on individual employer requirements.",
+        "uncertainty_notes": "Only the no-fee policy was checked. Confirm registration age and documents with NCS.",
         "faqs": [],
         "translations": {
             "hi": {"short_name": "राष्ट्रीय करियर सेवा (NCS)", "short_description": "नौकरी खोजने वालों के लिए 100% निःशुल्क सरकारी रोजगार और करियर परामर्श पोर्टल।"},
@@ -848,13 +848,13 @@ SCHEMES_DATA = [
                 "source_title": "National Career Service Official Portal",
                 "source_url": "https://www.ncs.gov.in",
                 "authority": "Ministry of Labour and Employment",
-                "supported_fields": ["eligibility_rules", "benefits", "application_steps"],
-                "excerpt": "100% free registration for citizens aged 14+ with no minimum qualification barrier.",
+                "supported_fields": ["benefits"],
+                "excerpt": "NCS charges no registration or job application fees.",
                 "verification_status": "VERIFIED",
             }
         ],
         "rules": [
-            {"rule_key": "age_14_plus", "attribute_name": "age", "operator": "greater_than_or_equal", "expected_value": 14, "description": "Minimum age for NCS job-seeker registration is 14 years.", "is_mandatory": True, "is_verified": True},
+            {"rule_key": "age_14_plus", "attribute_name": "age", "operator": "greater_than_or_equal", "expected_value": 14, "description": "Confirm current age requirements with NCS.", "is_mandatory": True, "is_verified": False},
         ],
         "documents": [
             {"document_name": "One Unique ID (Voter ID / Driving License / Passport / UAN / Aadhaar)", "category": "identity", "is_mandatory": True, "notes": "Entered during registration on ncs.gov.in.", "is_sensitive_identifier": True},

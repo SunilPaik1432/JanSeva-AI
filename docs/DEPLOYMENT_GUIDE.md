@@ -1,5 +1,16 @@
 # JanSeva AI — Deployment Guide (Zero-Cost Local & Container Stack)
 
+## Existing cloud rollout · 2026-12-17
+
+[Live site](https://jan-seva-ai-theta.vercel.app) · [Source](https://github.com/SunilPaik1432/JanSeva-AI)
+
+The live baseline uses deterministic fallback. This local candidate routes consenting chat turns through the configured provider. It omits history, private tools and profile data from hosted requests. Hosted generation is buffered for redaction before SSE delivery. Live inference and restart persistence remain unverified.
+
+Keep the existing projects and URLs. The steps below for initial provisioning apply only to fresh installations. After approval, review the exact diff, commit only candidate files and push main. Verify the Vercel build and use Render Manual Deploy for that same SHA. Keep automatic Render deployment disabled. Check /ready, log in with synthetic data, enable external AI for one public question, and verify model metadata and citations in normal and streaming chat. Repeat without consent and expect fallback. Check an existing synthetic download across the deployment. Roll back to the last working deployment if readiness fails.
+
+Google lists a December 1, 2026 shutdown for gemini-2.5-flash and describes replacement routing. Check free access and quota privately before any hosted request. Do not enable billing. See https://ai.google.dev/gemini-api/docs/deprecations.
+
+
 ## 1. Native Development / Local Deployment (INR 0)
 - Prerequisites: Python 3.12+/3.14, Node 20+, local Ollama (`qwen2.5:3b`, `qwen3:4b`, `nomic-embed-text:latest`), optional Tesseract OCR + `eng/hin/mar` traineddata.
 - Start cleanly with `.\scripts\start.ps1` and stop with `.\scripts\stop.ps1`.

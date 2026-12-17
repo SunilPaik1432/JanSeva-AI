@@ -367,6 +367,7 @@ def _handle_chat_turn(payload: ChatMessageRequest, user: User, db: Session) -> D
         recent_history=recent_history,
         include_profile_context=payload.include_profile_context,
         page_context=payload.page_context,
+        allow_hosted=payload.allow_hosted,
     )
 
     assistant_msg_id = None
@@ -460,6 +461,7 @@ def stream_chat_message(
             recent_history=recent_history,
             include_profile_context=payload.include_profile_context,
             page_context=payload.page_context,
+            allow_hosted=payload.allow_hosted,
         ):
             ev = item["event"]
             data = dict(item["data"])

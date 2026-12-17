@@ -81,6 +81,7 @@ class ChatSessionRename(BaseModel):
 
 
 class ChatMessageRequest(BaseModel):
+    allow_hosted: bool = False
     session_id: Optional[int] = None
     message: str = Field(min_length=1, max_length=3000)
     language: str = Field(default="en", pattern=SUPPORTED_LANGUAGE_PATTERN)

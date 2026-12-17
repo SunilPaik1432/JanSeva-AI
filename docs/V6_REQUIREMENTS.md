@@ -2,7 +2,7 @@
 
 Inherited RC1 evidence remains scoped to its original run. New rows break out individual RC2 checks. Counts are not a completion percentage.
 
-{"PASS":47,"PARTIAL":10,"EXCLUDED":1,"BLOCKED":2,"OPEN":1,"MANUAL":2}
+{"PASS":48,"PARTIAL":10,"BLOCKED":2,"OPEN":1,"MANUAL":2}
 
 | ID | Requirement | Status | Evidence | Gap |
 |---|---|---|---|---|
@@ -17,9 +17,9 @@ Inherited RC1 evidence remains scoped to its original run. New rows break out in
 | V6-09 | v6 customizable dashboard profiles and widget layout | PASS | Alembic revision c7a6e5d4f3b2 creates dashboard_profiles; test_v6.py CRUD/activation/isolation passed; verify_v6.py browser create, activate, reload persistence, widget toggle persistence passed. | Density setting is stored/validated but not yet applied to visual layout. |
 | V6-10 | v6 dashboard favorite quick links | PASS | dashboard_favorites table, /api/v6/dashboard/favorites routes, safe internal-href validation, owner isolation in test_v6.py; add/remove flow in verify_v6.py. | Fixed category/sort preset controls are minimal. |
 | V6-11 | v6 citizen reminders | PASS | citizen_reminders table, /api/v6/reminders routes, due-date validation, overdue calculation, complete/delete and owner isolation in test_v6.py; browser add/complete/delete in verify_v6.py. | In-app storage only. EMAIL/BOTH channel labels do not send email; push delivery not implemented. |
-| V6-12 | v6 universal contextual Copilot | PARTIAL | AppShell passes sanitized page label. Chromium confirmed fresh dashboard chat, opt-in off, live qwen2.5:3b. | Guidance can be generic. No privileged live-page data extraction. |
+| V6-12 | v6 universal contextual Copilot | PARTIAL | Page guidance for Documents, Dashboard, Eligibility and Schemes. Mocked hosted SSE with Documents context passed. | Live hosted quality and coverage across other pages remain open. |
 | V6-13 | v6 provider-agnostic AI abstraction with zero-cost default | PASS | app/services/ai_providers.py supports ollama, openai_compatible and deterministic fallback; test_v6.py verifies status redaction, configured hosted adapter via mocked HTTP, missing-key failure and deterministic fallback. | A real hosted provider call was not made because no paid credentials were used. |
-| V6-14 | v6 configurable user-scoped object storage | PARTIAL | Local/database isolation tests and S3 mock passed. | No live S3 bucket or cloud persistence test. |
+| V6-14 | v6 configurable user-scoped object storage | PARTIAL | Two live accounts. Owner downloads matched twice and second account received 404. | Restart durability and live S3 untested. |
 | V6-15 | v6 Alembic revision 006 and PostgreSQL parity | PASS | PostgreSQL scratch 006 to 007, original volume restart and pg_dump/restore probe passed. See RC2_CHECKPOINT.md. | Full historical data equivalence was not measured. |
 | V6-16 | v6 INR 0 deployment configuration | PASS | Render blueprint with /ready, deterministic provider, database storage and Vercel frontend config. | Deployment requires authorization. |
 | V6-17 | v6 production security hardening | PASS | SESSION_COOKIE_SECURE wiring, HSTS in production/secure mode, Permissions-Policy, ENABLE_PUBLIC_DEMO gate, internal-only favorite/reminder href validation, auth/owner isolation tests; test_v6.py covers demo gate and HSTS. | Shared demo account remains writable when intentionally enabled; full Ruff debt is open. |
@@ -28,7 +28,7 @@ Inherited RC1 evidence remains scoped to its original run. New rows break out in
 | V6-20 | Visual workflow builder | PASS | Validated snapshot, replay, approval, continuation and cancellation in isolated API and Chromium runs. | Deadlines and cancellation are cooperative at step boundaries. Approval expiry checked on control. |
 | V6-21 | Research, fact intelligence, memory, fraud and voice | PARTIAL | Opt-in disabled by default. Local profile eligibility, no raw profile in model prompt, cache and memory checks passed. | Voice permissions and claim quality remain open. |
 | V6-22 | Citizen, family, life-event and readiness tools | PASS | verify_janseva.py passes Family Profiles and potential benefits, 10-stage Citizen Journey, All-India states/UTs directory, Knowledge Graph, citizen services, certificates and readiness score. | State-specific service details remain curated snapshots. |
-| V6-23 | Government knowledge-base source verification | PARTIAL | 105 records including 21 field checked, 83 pending and one synthetic. See V5_SOURCE_REVIEW.tsv. | 20 partial reviews and one outdated window. Additional fields require review. |
+| V6-23 | Government knowledge-base source verification | PARTIAL | 105 records including 22 field checked, 82 pending and one synthetic. See V5_SOURCE_REVIEW.tsv. | 21 partial reviews and one outdated window. Additional fields require review. |
 | V6-24 | Agriculture workspace | PASS | test_v4.py and verify_janseva.py pass crop profit Decimal calculation, agriculture workspace rendering and related domain directories. | No v6-specific agriculture expansion. |
 | V6-25 | Expanded ERP, CRM and finance intelligence, including personal finance | PARTIAL | Statement-to-cash-ledger matching with duplicate handling, date and owner isolation, bank/book difference, 30/60/90 day projections, ERP refund correction. | Read-only reconciliation. No bank sync, full double-entry posting or accountant signoff. |
 | V6-26 | Document, OCR, PDF and office suite | PASS | Full backend suite plus verify_janseva.py pass OCR sample, PII redaction, PDF/bundle tools, DOCX export, safe spreadsheet formulas/CSV, text redaction and Office UI; verify_v5.py passes mobile spreadsheet and GST workflow. | Native DOCX/XLSX round-trip editing, layout-preserving scan redaction and full camera scanner workflow remain unsupported. |
@@ -37,10 +37,10 @@ Inherited RC1 evidence remains scoped to its original run. New rows break out in
 | V6-29 | PWA and cross-platform wrappers | PARTIAL | PWA manifest, service worker registration, offline fallback and 3/3 Node cache-policy tests pass. | No native Android/iOS/desktop wrapper packages or app-store builds were added. |
 | V6-30 | Expanded deterministic evaluation toward 500 cases | PASS | Combined 500 deterministic cases passed with non-admin denial, test_v6_rc2.py. | Does not measure live model quality. |
 | V6-31 | Reliability and observability | PARTIAL | Health endpoints, X-Correlation-ID headers, structured audit/observability endpoints, metrics, deferred jobs and worker recovery tests pass in the 42-test suite. | No automated backup restore drill, external uptime monitoring or multiworker lease stress test in v6. |
-| V6-32 | Security acceptance | PARTIAL | Bandit and Ruff CI passed. npm production audit clean after PostCSS override. Production defaults validated. | No complete Python or image advisory scan. Historical style debt unmeasured. |
+| V6-32 | Security acceptance | PARTIAL | 23 direct and 64 transitive Python package versions checked against PyPI. Old local Docker images flagged 3 critical and 44 high findings. | Candidate frontend 0 critical/high. Backend security-rc has 2 critical and 9 high with no fixed version listed. See TEST_REPORT.md. |
 | V6-33 | Requirement ledger, progress and recovery documentation | PASS | docs/V6_REQUIREMENTS.md, docs/V6_REQUIREMENTS.json, docs/V6_PROGRESS.json, docs/V6_RECOVERY.md; historical master/v5 matrices preserved. | None. |
 | V6-34 | KALNYX draft and demo guide | PASS | docs/KALNYX_V6_DRAFT.md describes a local synthetic demo and evidence pointers; no submission or publication performed. | Official KALNYX challenge track, deadline and upload schema remain unconfirmed. |
-| V6-35 | Public online deployment and live URL | EXCLUDED | User instruction prohibits external deployment/push/submission in this session. Zero-cost configuration is present but not applied. | Operator must create Neon/Render/Vercel resources, set env vars and deploy manually. No public URL exists yet. |
+| V6-35 | Public online deployment and live URL | PASS | Public homepage and Render readiness returned HTTP 200. Registration, login, dashboard, schemes and evaluation succeeded. | Hosted chat correction awaits deployment. |
 | V6-36 | External government integrations (DigiLocker, UMANG, API Setu, BHASHINI, e-Sign) | BLOCKED | No authorized credentials or onboarding available; no fake integrations added. | Requires institutional credentials and official API approval. |
 | V6-37 | Cross-browser, physical microphone and dual-model residency | OPEN | Chromium tests passed; physical mic and Firefox/WebKit were not runnable; Ollama local models verified installed but not simultaneously benchmarked in v6. | Manual browser/microphone testing and >8GB RAM benchmark remain open. |
 | V6-38 | External spend INR 0 | PASS | No paid service, credential, cloud resource, package or submission was purchased or created; local Ollama and deterministic fallback used. | Optional hosted AI or S3 may cost money if an operator configures them later. |
@@ -58,7 +58,7 @@ Inherited RC1 evidence remains scoped to its original run. New rows break out in
 | V6-50 | PostgreSQL binding restricted to loopback | PASS | docker port 127.0.0.1:5433 |  |
 | V6-51 | Physical device installation | MANUAL | Not accepted | Check iOS and Android |
 | V6-52 | Native review of translations | MANUAL | Not accepted | Review all languages, especially low-resource drafts |
-| V6-53 | Hosted restart persistence | BLOCKED | Not accepted | Requires authorized deployment |
+| V6-53 | Hosted restart persistence | BLOCKED | Repeated reads passed during normal operation. | Requires a controlled restart and retrieval of a pre-restart synthetic object. |
 | V6-54 | Active chat reply model label | PASS | Fresh conversation qwen2.5:3b in evidence/rc2-copilot.log |  |
 | V6-55 | Sindhi right-to-left layout direction | PASS | i18n.test.ts |  |
 | V6-56 | Extension popup in Chromium | PASS | Unpacked Chromium extension popup returned MUDRA results from local backend. | Chromium only. |

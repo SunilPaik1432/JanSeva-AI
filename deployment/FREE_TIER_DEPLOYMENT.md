@@ -1,6 +1,17 @@
 # JanSeva AI v6 — INR 0 deployment configuration
 
-This file documents configuration only. No external account was created, no secret was stored, and no public deployment, push or submission was performed.
+## Existing cloud rollout · 2026-12-17
+
+[Live site](https://jan-seva-ai-theta.vercel.app) · [Source](https://github.com/SunilPaik1432/JanSeva-AI)
+
+The live baseline uses deterministic fallback. This local candidate routes consenting chat turns through the configured provider. It omits history, private tools and profile data from hosted requests. Hosted generation is buffered for redaction before SSE delivery. Live inference and restart persistence remain unverified.
+
+Keep the existing projects and URLs. The steps below for initial provisioning apply only to fresh installations. After approval, review the exact diff, commit only candidate files and push main. Verify the Vercel build and use Render Manual Deploy for that same SHA. Keep automatic Render deployment disabled. Check /ready, log in with synthetic data, enable external AI for one public question, and verify model metadata and citations in normal and streaming chat. Repeat without consent and expect fallback. Check an existing synthetic download across the deployment. Roll back to the last working deployment if readiness fails.
+
+Google lists a December 1, 2026 shutdown for gemini-2.5-flash and describes replacement routing. Check free access and quota privately before any hosted request. Do not enable billing. See https://ai.google.dev/gemini-api/docs/deprecations.
+
+
+Historical provisioning reference follows.
 
 ## Recommended free topology
 
@@ -50,4 +61,4 @@ This file documents configuration only. No external account was created, no secr
 
 Use a new Neon database with a direct postgresql+psycopg:// URL including sslmode=require. Keep credentials in Render only. Startup runs migrations and seeds catalog data. Check SELECT version_num FROM alembic_version returns f3b1c8d2e904. Render supplies RENDER_EXTERNAL_HOSTNAME. For custom domains set TRUSTED_HOSTS to comma-separated API hostnames without schemes. Keep AI_PROVIDER=deterministic, OLLAMA_ENABLED=false and STORAGE_BACKEND=database. Use an independent generated signing key of at least 32 characters. Verify registration, authenticated reload, cross-account download denial, sign-out and document retrieval after restart using disposable data. Cookies are SameSite=Lax. Test bearer sessions across unrelated origins before public use. Do not accept private uploads until persistence and ownership pass on the deployed host.
 
-[Render Free](https://render.com/docs/free) sleeps after 15 idle minutes and has ephemeral storage. [Vercel Hobby](https://vercel.com/docs/plans/hobby) is for personal noncommercial use. Check [Neon Free](https://neon.com/pricing) compute and storage allowances at provisioning. Stay on free plans and stop if payment is required. No public endpoint has been verified.
+[Render Free](https://render.com/docs/free) sleeps after 15 idle minutes and has ephemeral storage. [Vercel Hobby](https://vercel.com/docs/plans/hobby) is for personal noncommercial use. Check [Neon Free](https://neon.com/pricing) compute and storage allowances at provisioning. Stay on free plans and stop if payment is required. The live baseline passed readiness.

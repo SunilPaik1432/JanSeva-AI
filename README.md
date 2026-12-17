@@ -1,4 +1,10 @@
-# JanSeva AI – v6.0.0-rc1
+# JanSeva AI 6.0.0 cloud candidate
+
+[Live site](https://jan-seva-ai-theta.vercel.app) · [Source](https://github.com/SunilPaik1432/JanSeva-AI)
+
+The live baseline uses deterministic fallback. This local candidate routes consenting chat turns through the configured provider. It omits history, private tools and profile data from hosted requests. Hosted generation is buffered for redaction before SSE delivery. Live inference and restart persistence remain unverified.
+
+See [installation and rollout](docs/DEPLOYMENT_GUIDE.md) and [test evidence](TEST_REPORT.md).
 
 See [v6 verification and recovery](docs/V6_RECOVERY.md), [v6 requirement ledger](docs/V6_REQUIREMENTS.md), [v6 progress](docs/V6_PROGRESS.json), [zero-cost deployment configuration](deployment/FREE_TIER_DEPLOYMENT.md) and [private KALNYX draft](docs/KALNYX_V6_DRAFT.md). Historical v5 records remain in [v5 recovery](docs/V5_RECOVERY.md) and [source review](docs/V5_SOURCE_REVIEW.tsv). Earlier release figures below describe the v4 baseline.
 

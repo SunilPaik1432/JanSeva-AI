@@ -6,8 +6,12 @@ AI_PROVIDER=openai_compatible plus HOSTED_AI_* environment variables. Secrets ar
 never returned by the status endpoint or written to logs.
 """
 from typing import Any, Dict, Optional
+import logging
 import httpx
+
 from app.core.config import get_settings
+
+logger = logging.getLogger(__name__)
 
 
 def get_provider_status() -> Dict[str, Any]:
@@ -96,7 +100,7 @@ def complete_with_provider(
                 "model": None,
             }
         base_url = settings.HOSTED_AI_BASE_URL.rstrip("/")
-        chosen_model = model_name or settings.HOSTED_AI_MODEL
+        chosen_model = settings.HOSTED_AI_MODEL
         try:
             with httpx.Client(timeout=settings.HOSTED_AI_TIMEOUT_SECONDS) as client:
                 resp = client.post(
@@ -116,6 +120,7 @@ def complete_with_provider(
                     },
                 )
             if resp.status_code != 200:
+                logger.warning("Hosted completion HTTP %d", resp.status_code)
                 return {
                     "ok": False,
                     "provider": "openai_compatible",
@@ -139,14 +144,16 @@ def complete_with_provider(
                 "ok": True,
                 "provider": "openai_compatible",
                 "text": text,
-                "model": chosen_model,
+                "model": body.get("model") or chosen_model,
                 "usage": body.get("usage") or {},
             }
         except Exception as exc:
+            category = "timeout" if isinstance(exc, httpx.TimeoutException) else "request failed"
+            logger.warning("Hosted completion %s", category)
             return {
                 "ok": False,
                 "provider": "openai_compatible",
-                "error": str(exc)[:200],
+                "error": category,
                 "text": "",
                 "model": chosen_model,
             }

@@ -1,5 +1,6 @@
 "use client";
 
+import ChatMarkdown from "@/components/ChatMarkdown";
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -63,6 +64,8 @@ export default function ChatWorkspacePage() {
   const recognitionRef = useRef<any>(null);
   const abortRef = useRef<AbortController | null>(null);
   const tempIdRef = useRef<number>(100000);
+  const selection = useRef(0);
+  const [hosted, setHosted] = useState(false);
   const [personalize, setPersonalize] = useState(false);
   const conversation = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -78,8 +81,15 @@ export default function ChatWorkspacePage() {
   }, []);
 
   const loadSessionDetail = async (id: number) => {
+    if (sending) return;
+    const ticket = ++selection.current;
+    setHosted(false);
+    setPageContext(null);
+    setMessages([]);
+    setSelectedCitations([]);
     setActiveId(id);
     const detail = await apiFetch(`/api/chat/sessions/${id}`);
+    if (ticket !== selection.current) return;
     setMessages(detail.messages || []);
     const lastAsst = [...(detail.messages || [])].reverse().find((m) => m.role === "assistant");
     setSelectedCitations(lastAsst?.citations || []);
@@ -111,6 +121,10 @@ export default function ChatWorkspacePage() {
   }, [user, loading, router, loadSessions]);
 
   const startNewSession = async () => {
+    if (sending) return;
+    selection.current++;
+    setHosted(false);
+    setPageContext(null);
     const s = await apiFetch("/api/chat/sessions", {
       method: "POST",
       body: JSON.stringify({ title: "New Consultation", language: lang }),
@@ -214,6 +228,8 @@ export default function ChatWorkspacePage() {
     if (!content || sending) return;
     setError(null);
     setLastPrompt(content);
+    selection.current++;
+    setHosted(false);
     setSending(true);
     setStreamStatus("Connecting to JanSeva Orchestrator...");
     if (!textOverride) setInput("");
@@ -242,6 +258,7 @@ export default function ChatWorkspacePage() {
           session_id: activeId,
           message: content,
           language: lang,
+          allow_hosted: hosted && !personalize,
           include_profile_context: personalize,
           page_context: pageContext,
         }),
@@ -326,6 +343,7 @@ export default function ChatWorkspacePage() {
           )
         );
       } else {
+        setMessages(prev => prev.filter(m => m.id !== streamAsstId || m.content));
         setError(e?.message || "Failed to generate response");
       }
     } finally {
@@ -428,13 +446,14 @@ export default function ChatWorkspacePage() {
           {messages.map((m) => (
             <div
               key={m.id}
-              className={`rounded-xl p-3.5 text-sm space-y-2 ${
+              className={`min-w-0 max-w-full rounded-xl p-3.5 text-sm space-y-2 ${
                 m.role === "user"
                   ? "bg-navy-900 text-white ml-8"
                   : "bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-800 mr-4"
               }`}
             >
-              <div className="whitespace-pre-wrap break-words leading-relaxed">{m.content}</div>
+              {m.role === "assistant" ? <ChatMarkdown text={m.content} /> : <div dir="auto" className="whitespace-pre-wrap break-words leading-relaxed">{m.content}</div>}
+              {m.citations?.length > 0 && <button type="button" className="underline" onClick={()=>setSelectedCitations(m.citations)}>{lang==="hi"?"स्रोत":lang==="mr"?"संदर्भ":"Sources"} ({m.citations.length})</button>}
               {m.role === "assistant" && (
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-slate-500 border-t border-slate-200 dark:border-slate-800">
                   <button type="button" onClick={() => speakText(m.content)} className="text-teal-600 font-semibold inline-flex items-center gap-1">
@@ -443,9 +462,9 @@ export default function ChatWorkspacePage() {
                   <button type="button" className="font-semibold" onClick={async()=>{
                     try{await navigator.clipboard.writeText(m.content);notify("Answer copied")}catch{notify("Copy unavailable. Select the answer to copy it.")}
                   }}>{t(lang,"copy_answer")}</button>
-                  {m.model_used && <span data-testid="model-used" className="font-medium text-[var(--text-secondary)]">Model: {m.model_used}</span>}
+                  {m.model_used && <span data-testid="model-used" className="font-medium text-[var(--text-secondary)]">{lang==="hi"?"मॉडल":lang==="mr"?"मॉडेल":"Model"}: {m.model_used}</span>}
                   {m.latency_ms !== undefined && <span>{m.latency_ms} ms</span>}
-                  {m.fallback_used && <span className="text-amber-800 dark:text-amber-300 font-semibold">Fallback Mode</span>}
+                  {m.fallback_used && <span className="text-amber-800 dark:text-amber-300 font-semibold">{lang==="hi"?"नियम आधारित उत्तर":lang==="mr"?"नियमांवर आधारित उत्तर":"Fallback Mode"}</span>}
                   <details className="w-full"><summary className="cursor-pointer">Execution details</summary>
                   {m.fallback_used && <span className="text-amber-800 dark:text-amber-300 font-semibold">Deterministic fallback — live LLM inference was unavailable. </span>}
                   {m.tool_events?.map((te: any, i: number) => (
@@ -483,7 +502,8 @@ export default function ChatWorkspacePage() {
         </div>
 
         <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs px-3 py-2">
-          <label><input type="checkbox" checked={personalize} onChange={e => setPersonalize(e.target.checked)} /> Use local eligibility, saved memory and prior questions</label>
+          <label className="block"><input type="checkbox" disabled={personalize || sending} checked={hosted} onChange={e => setHosted(e.target.checked)} /> {lang === "hi" ? "केवल इस बार प्रश्न और पेज का नाम बाहरी AI को भेजें। निजी जानकारी न लिखें।" : lang === "mr" ? "फक्त यावेळी प्रश्न आणि पानाचे नाव बाह्य AI कडे पाठवा. खाजगी माहिती लिहू नका." : "Send this question and page label to external AI once. Omit personal information."}</label>
+          <label><input type="checkbox" checked={personalize} onChange={e => setPersonalize(e.target.checked)} /> {lang==="hi"?"स्थानीय पात्रता, सहेजी गई जानकारी और पिछले प्रश्न इस्तेमाल करें":lang==="mr"?"स्थानिक पात्रता, जतन केलेली माहिती आणि मागील प्रश्न वापरा":"Use local eligibility, saved memory and prior questions"}</label>
           <label className="cursor-pointer font-semibold text-teal-800 dark:text-teal-200 focus-within:ring-2">Attach text
             <input type="file" className="sr-only" accept=".txt,.md,.csv" disabled={sending} onChange={async e=>{
               const file=e.target.files?.[0];e.target.value="";
